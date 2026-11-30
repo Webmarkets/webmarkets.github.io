@@ -21,13 +21,10 @@
     <style>
       /* =====================================================================
    CTR · CLEANUP & TOTAL RESTORATION — HOMEPAGE (v2 "WATERLINE")
-   Same content and info as home.html, different presentation:
-   centered hero ending in a waterline, a floating trust card, services
-   as a hairline directory (not cards), a connected step timeline, a
-   flipped about band between waves, staggered reviews, and a service-
-   area panel with a map placeholder. Real icons throughout; soft dot
-   texture on tinted sections. Rules still apply: 6 nav links, one red
-   button per screen, one idea per section.
+   Final homepage copy laid out in the v2 style: centered hero with a
+   quick-answer box, intro, services grid, 5-step timeline, navy "why"
+   band, insurance card, service-area panel, FAQ toggles, closing CTA.
+   Each section maps to one Divi section/row for the build.
    Photos hot-linked from ctr-nw.com.
    ===================================================================== */
 
@@ -101,15 +98,6 @@
         max-width: 1120px;
         margin: 0 auto;
         padding: 0 28px;
-      }
-
-      .kicker {
-        font-family: "Montserrat", sans-serif;
-        font-weight: 700;
-        font-size: 12.5px;
-        letter-spacing: 0.26em;
-        text-transform: uppercase;
-        color: var(--blue);
       }
 
       /* ---------- icons ---------- */
@@ -278,7 +266,7 @@
         font-size: 14.5px;
       }
 
-      /* ---------- hero (centered this time) ---------- */
+      /* ---------- hero ---------- */
       .hero {
         position: relative;
         min-height: 76vh;
@@ -311,38 +299,34 @@
         position: relative;
         z-index: 3;
         padding-top: 84px;
-        padding-bottom: 150px;
-        max-width: 820px;
-      }
-
-      .hero .kicker {
-        color: #9fc0dd;
+        padding-bottom: 130px;
+        max-width: 880px;
       }
 
       .hero h1 {
         font-weight: 800;
-        font-size: clamp(38px, 5.8vw, 64px);
-        margin: 16px auto 18px;
-        max-width: 16ch;
+        font-size: clamp(34px, 5vw, 56px);
+        margin: 0 auto;
+        max-width: 20ch;
       }
 
-      .hero .checks {
-        list-style: none;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px 28px;
-        margin-bottom: 32px;
-        font-size: 15.5px;
+      .hero .sub {
+        font-family: "Montserrat", sans-serif;
         font-weight: 600;
-        color: #d4e1ec;
+        font-size: clamp(17px, 2vw, 21px);
+        color: #9fc0dd;
+        margin-top: 16px;
       }
 
-      .hero .checks li::before {
-        content: "✓";
-        color: #8fd0a4;
-        margin-right: 9px;
-        font-weight: 700;
+      .hero .answer {
+        margin: 26px auto 32px;
+        max-width: 66ch;
+        padding: 20px 26px;
+        border-radius: var(--radius);
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        color: #d4e1ec;
+        font-size: 15.5px;
       }
 
       .hero .cta-row {
@@ -353,22 +337,6 @@
         justify-content: center;
       }
 
-      .hero .rating {
-        margin-top: 26px;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        font-size: 14px;
-        font-weight: 600;
-        color: #d4e1ec;
-      }
-
-      .hero .rating .stars {
-        color: #f3b63f;
-        letter-spacing: 2px;
-        font-size: 15px;
-      }
-
       .hero .wave {
         position: absolute;
         left: 0;
@@ -376,47 +344,6 @@
         bottom: 0;
         z-index: 4;
         height: 72px;
-      }
-
-      /* ---------- floating trust card ---------- */
-      .trust-wrap {
-        position: relative;
-        z-index: 5;
-        margin-top: -58px;
-        padding-bottom: 8px;
-      }
-
-      .trust-card {
-        background: var(--white);
-        border: 1px solid var(--line);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow);
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-        padding: 30px 34px;
-      }
-
-      .trust-card .item {
-        display: flex;
-        gap: 15px;
-        align-items: flex-start;
-      }
-
-      .trust-card .icon-chip {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
-      }
-
-      .trust-card h3 {
-        font-weight: 700;
-        font-size: 16px;
-      }
-
-      .trust-card p {
-        font-size: 13px;
-        margin-top: 2px;
       }
 
       /* ---------- sections ---------- */
@@ -431,7 +358,7 @@
       }
 
       .sec-head {
-        max-width: 620px;
+        max-width: 680px;
         margin-bottom: 44px;
       }
 
@@ -444,64 +371,47 @@
       .sec-head h2 {
         font-weight: 800;
         font-size: clamp(28px, 3.6vw, 40px);
-        margin-top: 12px;
       }
 
       .sec-head p {
         margin-top: 16px;
       }
 
-      /* ---------- services directory (hairline rows) ---------- */
-      .svc-list {
+      .sec-head .lead {
+        font-size: 17.5px;
+      }
+
+      /* ---------- services grid ---------- */
+      .svc-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 40px;
         border-top: 1px solid var(--line);
       }
 
-      .svc-row {
-        display: grid;
-        grid-template-columns: 54px 240px 1fr auto;
+      .svc-item {
+        display: flex;
+        gap: 20px;
         align-items: center;
-        gap: 26px;
-        padding: 26px 14px;
+        padding: 24px 6px;
         border-bottom: 1px solid var(--line);
-        color: var(--navy);
-        border-radius: 10px;
-        transition:
-          background 0.2s,
-          padding-left 0.2s;
       }
 
-      .svc-row:hover {
-        background: var(--ice);
-        padding-left: 24px;
+      .svc-item p {
+        font-size: 15px;
       }
 
-      .svc-row h3 {
-        font-weight: 700;
-        font-size: 19px;
-      }
-
-      .svc-row p {
-        font-size: 14.5px;
-      }
-
-      .svc-row .arrow {
+      .svc-item strong {
         font-family: "Montserrat", sans-serif;
         font-weight: 700;
-        font-size: 14.5px;
-        color: var(--blue);
-        white-space: nowrap;
-        transition: transform 0.2s;
-      }
-
-      .svc-row:hover .arrow {
-        transform: translateX(4px);
+        color: var(--navy);
       }
 
       /* ---------- steps timeline ---------- */
       .timeline {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 28px;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 24px;
         position: relative;
         text-align: center;
       }
@@ -510,8 +420,8 @@
         content: "";
         position: absolute;
         top: 24px;
-        left: 16%;
-        right: 16%;
+        left: 10%;
+        right: 10%;
         height: 2px;
         background: #c9d8e6;
       }
@@ -540,16 +450,16 @@
 
       .t-step h3 {
         font-weight: 700;
-        font-size: 17.5px;
+        font-size: 16px;
       }
 
       .t-step p {
         font-size: 14px;
         margin: 8px auto 0;
-        max-width: 30ch;
+        max-width: 26ch;
       }
 
-      /* ---------- about (flipped, floating badge) ---------- */
+      /* ---------- why choose (navy band) ---------- */
       .about {
         background: var(--navy);
         color: var(--white);
@@ -562,10 +472,6 @@
         align-items: center;
       }
 
-      .about .photo-side {
-        position: relative;
-      }
-
       .about .photo {
         border-radius: var(--radius-lg);
         overflow: hidden;
@@ -573,122 +479,55 @@
         box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.55);
       }
 
-      .about .badge {
-        position: absolute;
-        top: -16px;
-        right: -10px;
-        z-index: 2;
-        background: var(--white);
-        color: var(--navy);
-        border-radius: 999px;
-        padding: 10px 22px;
-        font-family: "Montserrat", sans-serif;
-        font-weight: 800;
-        font-size: 14px;
-        box-shadow: 0 14px 28px -14px rgba(0, 0, 0, 0.45);
-      }
-
-      .about .kicker {
-        color: #9fc0dd;
-      }
-
       .about h2 {
         font-weight: 800;
         font-size: clamp(28px, 3.6vw, 40px);
-        margin-top: 12px;
-      }
-
-      .about p {
-        color: #c3d4e4;
-        margin-top: 18px;
-        max-width: 52ch;
       }
 
       .about .checks {
         list-style: none;
-        margin-top: 26px;
+        margin-top: 28px;
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px 24px;
-        font-size: 15px;
+        gap: 14px;
+        font-size: 15.5px;
         font-weight: 600;
+      }
+
+      .about .checks li {
+        display: flex;
+        gap: 10px;
       }
 
       .about .checks li::before {
         content: "✓";
         color: #8fd0a4;
-        margin-right: 9px;
         font-weight: 700;
       }
 
-      /* ---------- reviews (staggered) ---------- */
-      .review-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 22px;
-        align-items: start;
-      }
-
-      .review-card {
+      /* ---------- insurance card ---------- */
+      .ins-card {
         background: var(--white);
         border: 1px solid var(--line);
         border-radius: var(--radius-lg);
-        padding: 34px 34px 30px;
-        position: relative;
+        box-shadow: var(--shadow);
+        padding: 44px 46px;
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 40px;
+        align-items: center;
       }
 
-      .review-card:nth-child(2) {
-        margin-top: 34px;
-      }
-
-      .review-card .quote-mark {
-        position: absolute;
-        top: 18px;
-        right: 26px;
-        font-family: "Montserrat", sans-serif;
+      .ins-card h2 {
         font-weight: 800;
-        font-size: 64px;
-        line-height: 1;
-        color: var(--ice);
-        pointer-events: none;
+        font-size: clamp(26px, 3.2vw, 34px);
+        margin-top: 18px;
       }
 
-      .review-card .stars {
-        color: #f3b63f;
-        letter-spacing: 3px;
-        font-size: 15px;
-        margin-bottom: 12px;
-      }
-
-      .review-card blockquote {
-        font-size: 15px;
-        color: var(--slate);
-        border: 0;
-        position: relative;
-      }
-
-      .review-card .who {
-        margin-top: 14px;
-        font-size: 13.5px;
-        color: var(--slate);
-      }
-
-      .review-card .who b {
-        font-family: "Montserrat", sans-serif;
-        color: var(--navy);
-        display: block;
-      }
-
-      .reviews-more {
-        text-align: center;
-        margin-top: 36px;
-      }
-
-      .reviews-more a {
-        font-family: "Montserrat", sans-serif;
-        font-weight: 700;
-        font-size: 14.5px;
+      .ins-card a {
         color: var(--blue);
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
       }
 
       /* ---------- service area panel ---------- */
@@ -709,44 +548,72 @@
 
       .area-panel .copy {
         padding: 48px 46px;
-      }
-
-      .area-panel .kicker {
-        color: #9fc0dd;
+        align-self: center;
       }
 
       .area-panel h2 {
         font-weight: 800;
         font-size: clamp(26px, 3.2vw, 36px);
-        margin-top: 12px;
       }
 
-      .area-panel .towns {
-        list-style: none;
-        margin-top: 24px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px 24px;
-        font-size: 15px;
-        font-weight: 600;
-      }
-
-      .area-panel .towns li::before {
-        content: "";
-        display: inline-block;
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #8fd0a4;
-        margin-right: 10px;
-        vertical-align: 2px;
+      .area-panel p {
+        color: #c3d4e4;
+        margin-top: 18px;
       }
 
       .area-panel .map {
         min-height: 360px;
       }
 
-      /* ---------- cta (left-aligned band) ---------- */
+      /* ---------- faq (native toggles → Divi Toggle/Accordion) ---------- */
+      .faq {
+        max-width: 820px;
+        margin: 0 auto;
+        display: grid;
+        gap: 14px;
+      }
+
+      .faq details {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 4px 26px;
+      }
+
+      .faq summary {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 700;
+        font-size: 17px;
+        padding: 18px 30px 18px 0;
+        cursor: pointer;
+        list-style: none;
+        position: relative;
+      }
+
+      .faq summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq summary::after {
+        content: "+";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 24px;
+        color: var(--blue);
+      }
+
+      .faq details[open] summary::after {
+        content: "–";
+      }
+
+      .faq details p {
+        padding-bottom: 20px;
+        font-size: 15px;
+      }
+
+      /* ---------- cta ---------- */
       .cta {
         background: var(--navy-deep);
         color: var(--white);
@@ -768,14 +635,14 @@
 
       .cta h2 {
         font-weight: 800;
-        font-size: clamp(28px, 4vw, 44px);
+        font-size: clamp(28px, 4vw, 42px);
         max-width: 18ch;
       }
 
       .cta p {
         color: #c3d4e4;
-        max-width: 44ch;
-        margin-top: 10px;
+        max-width: 52ch;
+        margin-top: 12px;
       }
 
       .cta .cta-row {
@@ -858,17 +725,8 @@
           display: none;
         }
 
-        .trust-card {
+        .svc-grid {
           grid-template-columns: 1fr;
-          gap: 18px;
-        }
-
-        .svc-row {
-          grid-template-columns: 54px 1fr auto;
-        }
-
-        .svc-row p {
-          display: none;
         }
 
         .timeline {
@@ -880,25 +738,23 @@
           display: none;
         }
 
-        .about .grid {
+        .about .grid,
+        .ins-card,
+        .area-panel {
           grid-template-columns: 1fr;
+        }
+
+        .about .grid {
           gap: 40px;
         }
 
-        .about .badge {
-          right: 8px;
+        .ins-card {
+          gap: 20px;
+          padding: 34px 28px;
         }
 
-        .review-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .review-card:nth-child(2) {
-          margin-top: 0;
-        }
-
-        .area-panel {
-          grid-template-columns: 1fr;
+        .area-panel .copy {
+          padding: 38px 28px;
         }
 
         .area-panel .map {
@@ -929,17 +785,27 @@
           <circle cx="15.5" cy="8" r="3" />
           <circle cx="17" cy="16" r="2.5" />
         </symbol>
+        <symbol id="i-storm" viewBox="0 0 24 24">
+          <path d="M6 16.3A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 .5 9" />
+          <path d="m13 12-3 5h4l-3 5" />
+        </symbol>
+        <symbol id="i-waves" viewBox="0 0 24 24">
+          <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+          <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+          <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+        </symbol>
+        <symbol id="i-box" viewBox="0 0 24 24">
+          <path d="M11 21.7a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7z" />
+          <path d="M12 22V12M3.3 7 12 12l8.7-5" />
+        </symbol>
+        <symbol id="i-wrench" viewBox="0 0 24 24">
+          <path
+            d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+          />
+        </symbol>
         <symbol id="i-building" viewBox="0 0 24 24">
           <rect x="4" y="3" width="12" height="18" rx="1" />
           <path d="M16 9h3a1 1 0 0 1 1 1v11h-4M8 7h2m-2 4h2m-2 4h2m2-8h2m-2 4h2m-2 4h2M10 21v-3h2v3" />
-        </symbol>
-        <symbol id="i-clock" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="9" />
-          <path d="M12 7v5l3.5 2" />
-        </symbol>
-        <symbol id="i-home" viewBox="0 0 24 24">
-          <path d="M3 10.5 12 3l9 7.5" />
-          <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5M10 21v-5h4v5" />
         </symbol>
         <symbol id="i-shield" viewBox="0 0 24 24">
           <path
@@ -971,7 +837,7 @@
       </div>
     </header>
 
-    <!-- ============================ HERO (CENTERED) ============================ -->
+    <!-- ============================ HERO ============================ -->
     <section class="hero">
       <div class="bg ph" data-label="Photo — Boise skyline or crew on site">
         <img
@@ -981,20 +847,18 @@
       </div>
       <div class="scrim"></div>
       <div class="wrap">
-        <div class="kicker">Boise &middot; Treasure Valley &middot; Since 1995</div>
-        <h1>Disaster today. Restored tomorrow.</h1>
-        <ul class="checks">
-          <li>On-site in 60 minutes or less</li>
-          <li>Insurance handled start to finish</li>
-          <li>IICRC-certified &amp; family-owned</li>
-        </ul>
+        <h1>Boise's Family Owned Restoration Company, Available 24/7</h1>
+        <p class="sub">Serving the Treasure Valley since 1995</p>
+        <p class="answer">
+          Cleanup and Total Restoration is a family owned restoration company
+          serving Boise and the Treasure Valley since 1995. Our IICRC certified
+          crews answer day or night, arrive in 60 minutes or less, and repair
+          water, fire, smoke, mold, and storm damage while handling the
+          insurance paperwork for you.
+        </p>
         <div class="cta-row">
           <a href="tel:2083771877" class="btn btn-red">Call (208) 377-1877</a>
-          <a href="#contact" class="btn btn-ghost">Request a free estimate</a>
-        </div>
-        <div class="rating">
-          <span class="stars">★★★★★</span>
-          Top-rated restoration company in Boise
+          <a href="#contact" class="btn btn-ghost">Request a Free Estimate</a>
         </div>
       </div>
       <svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
@@ -1005,98 +869,86 @@
       </svg>
     </section>
 
-    <!-- ============================ FLOATING TRUST CARD ============================ -->
-    <div class="trust-wrap">
+    <!-- ============================ WHAT WE DO ============================ -->
+    <section class="section" style="padding-bottom: 56px">
       <div class="wrap">
-        <div class="trust-card">
-          <div class="item">
-            <div class="icon-chip">
-              <svg class="icon"><use href="#i-clock" /></svg>
-            </div>
-            <div>
-              <h3>Available 24/7</h3>
-              <p>A real person answers any hour, holidays included.</p>
-            </div>
-          </div>
-          <div class="item">
-            <div class="icon-chip">
-              <svg class="icon"><use href="#i-home" /></svg>
-            </div>
-            <div>
-              <h3>30 years in the Valley</h3>
-              <p>Family-owned and Boise-operated since 1995.</p>
-            </div>
-          </div>
-          <div class="item">
-            <div class="icon-chip">
-              <svg class="icon"><use href="#i-shield" /></svg>
-            </div>
-            <div>
-              <h3>IICRC certified</h3>
-              <p>Trained technicians, industry-standard results.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ============================ SERVICES DIRECTORY ============================ -->
-    <section class="section" id="services" style="padding-top: 72px">
-      <div class="wrap">
-        <div class="sec-head center">
-          <div class="kicker">What we restore</div>
-          <h2>Water, fire, or mold — we handle it all.</h2>
-          <p>
-            One call covers everything: emergency cleanup through full
-            reconstruction, with the insurance paperwork included.
+        <div class="sec-head center" style="margin-bottom: 0">
+          <h2>What does a restoration company do?</h2>
+          <p class="lead">
+            A restoration company stops damage from spreading, dries and cleans
+            the property, and then repairs what was lost. After a burst pipe, a
+            fire, or a storm, the first hours matter most. Our crews start
+            protecting your property the moment they arrive, so a bad day does
+            not turn into a much bigger repair.
           </p>
         </div>
+      </div>
+    </section>
 
-        <div class="svc-list">
-          <a href="#" class="svc-row">
-            <div class="icon-chip">
-              <svg class="icon"><use href="#i-droplet" /></svg>
-            </div>
-            <h3>Water damage</h3>
+    <!-- ============================ SERVICES ============================ -->
+    <section class="section" id="services" style="padding-top: 32px">
+      <div class="wrap">
+        <div class="sec-head center">
+          <h2>Which restoration services does CTR provide in Boise?</h2>
+        </div>
+
+        <div class="svc-grid">
+          <div class="svc-item">
+            <div class="icon-chip"><svg class="icon"><use href="#i-droplet" /></svg></div>
             <p>
-              Extraction, drying, and dehumidification — from burst pipes to
-              whole-home floods.
+              <strong>Water damage restoration</strong> covers burst pipes,
+              appliance leaks, and flood damage in homes and businesses.
             </p>
-            <span class="arrow">Learn more →</span>
-          </a>
-          <a href="#" class="svc-row">
-            <div class="icon-chip red">
-              <svg class="icon"><use href="#i-flame" /></svg>
-            </div>
-            <h3>Fire &amp; smoke</h3>
+          </div>
+          <div class="svc-item">
+            <div class="icon-chip red"><svg class="icon"><use href="#i-flame" /></svg></div>
             <p>
-              Soot and smoke removal, odor treatment, and full structural
-              restoration.
+              <strong>Fire and smoke damage restoration</strong> removes soot
+              and odor and rebuilds what burned.
             </p>
-            <span class="arrow">Learn more →</span>
-          </a>
-          <a href="#" class="svc-row">
-            <div class="icon-chip">
-              <svg class="icon"><use href="#i-spores" /></svg>
-            </div>
-            <h3>Mold remediation</h3>
+          </div>
+          <div class="svc-item">
+            <div class="icon-chip"><svg class="icon"><use href="#i-spores" /></svg></div>
             <p>
-              Inspection, safe removal, and prevention — certified and
-              documented.
+              <strong>Mold remediation</strong> finds the moisture source and
+              removes the growth safely.
             </p>
-            <span class="arrow">Learn more →</span>
-          </a>
-          <a href="#" class="svc-row">
-            <div class="icon-chip">
-              <svg class="icon"><use href="#i-building" /></svg>
-            </div>
-            <h3>Commercial</h3>
+          </div>
+          <div class="svc-item">
+            <div class="icon-chip"><svg class="icon"><use href="#i-storm" /></svg></div>
             <p>
-              Hotels, healthcare, schools, and large loss — we restore those
-              too.
+              <strong>Storm and wind damage restoration</strong> includes
+              structural board up to secure your property.
             </p>
-            <span class="arrow">Learn more →</span>
-          </a>
+          </div>
+          <div class="svc-item">
+            <div class="icon-chip"><svg class="icon"><use href="#i-waves" /></svg></div>
+            <p>
+              <strong>Sewage cleanup</strong> handles contaminated water with
+              proper protective methods.
+            </p>
+          </div>
+          <div class="svc-item">
+            <div class="icon-chip"><svg class="icon"><use href="#i-box" /></svg></div>
+            <p>
+              <strong>Contents restoration</strong> cleans and returns your
+              furniture, electronics, and keepsakes.
+            </p>
+          </div>
+          <div class="svc-item">
+            <div class="icon-chip"><svg class="icon"><use href="#i-wrench" /></svg></div>
+            <p>
+              <strong>Reconstruction</strong> rebuilds drywall, flooring, and
+              structure so one team finishes the job.
+            </p>
+          </div>
+          <div class="svc-item">
+            <div class="icon-chip"><svg class="icon"><use href="#i-building" /></svg></div>
+            <p>
+              <strong>Commercial restoration</strong> keeps business downtime
+              short.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -1113,39 +965,39 @@
     <section class="section tint" style="padding-top: 56px">
       <div class="wrap">
         <div class="sec-head center">
-          <div class="kicker">How it works</div>
-          <h2>Help is three steps away.</h2>
+          <h2>What happens when you call us?</h2>
         </div>
         <div class="timeline">
           <div class="t-step">
             <div class="n">1</div>
-            <h3>Call, any hour</h3>
-            <p>
-              A real person answers 24/7, holidays included — tell us what
-              happened.
-            </p>
+            <h3>We answer and send a crew.</h3>
+            <p>A live person takes your call at any hour and dispatches a technician.</p>
           </div>
           <div class="t-step">
             <div class="n">2</div>
-            <h3>We're there in 60</h3>
-            <p>
-              Certified techs arrive within the hour, assess the damage, and
-              get to work.
-            </p>
+            <h3>We inspect and make a plan.</h3>
+            <p>We find the source, measure the damage, and explain the steps.</p>
           </div>
           <div class="t-step">
             <div class="n">3</div>
-            <h3>Restored, start to finish</h3>
-            <p>
-              Cleanup through reconstruction, with the insurance claim handled
-              for you.
-            </p>
+            <h3>We stop the damage.</h3>
+            <p>Crews remove water, board up openings, and set drying equipment.</p>
+          </div>
+          <div class="t-step">
+            <div class="n">4</div>
+            <h3>We clean and restore.</h3>
+            <p>Surfaces, air, and belongings are cleaned, sanitized, and deodorized.</p>
+          </div>
+          <div class="t-step">
+            <div class="n">5</div>
+            <h3>We rebuild and walk through with you.</h3>
+            <p>Our team handles repairs, then reviews the finished work with you.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- wave into the navy about band -->
+    <!-- wave into the navy band -->
     <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background: var(--ice)">
       <path
         d="M0,30 C240,6 480,50 720,32 C960,14 1200,44 1440,22 L1440,56 L0,56 Z"
@@ -1153,41 +1005,33 @@
       />
     </svg>
 
-    <!-- ============================ ABOUT (FLIPPED) ============================ -->
+    <!-- ============================ WHY CHOOSE CTR ============================ -->
     <section class="section about" id="about" style="padding-top: 56px">
       <div class="wrap">
         <div class="grid">
           <div>
-            <div class="kicker">Family-owned &middot; Boise-operated</div>
-            <h2>The same local crew, for 30 years.</h2>
-            <p>
-              Since 1995, Cleanup &amp; Total Restoration has helped Treasure
-              Valley families and businesses recover from the worst days their
-              properties have seen. When you call, you get our crew — not a
-              call center — with the care and follow-through that comes from
-              being your neighbors.
-            </p>
+            <h2>Why do Boise property owners choose CTR?</h2>
             <ul class="checks">
-              <li>Family owned &amp; operated</li>
-              <li>Licensed &amp; insured</li>
-              <li>Insurance claim experts</li>
-              <li>IICRC-certified techs</li>
+              <li>Family owned and locally operated since 1995</li>
+              <li>IICRC certified technicians</li>
+              <li>On site in 60 minutes or less, any day of the year</li>
+              <li>Insurance claim help from start to finish</li>
+              <li>Free estimates, financing options, and no minimum charge</li>
+              <li>A 100% satisfaction guarantee</li>
+              <li>Hundreds of reviews from Treasure Valley customers on Google</li>
             </ul>
           </div>
-          <div class="photo-side">
-            <div class="badge">Since 1995</div>
-            <div class="photo ph" data-label="Photo — the CTR crew and vans">
-              <img
-                src="https://ctr-nw.com/wp-content/uploads/2025/02/289160503_10159870221664449_8827076011618739209_n-1-1024x796.jpg"
-                alt="The CTR crew with their vans in Boise, Idaho"
-              />
-            </div>
+          <div class="photo ph" data-label="Photo — the CTR crew and vans">
+            <img
+              src="https://ctr-nw.com/wp-content/uploads/2025/02/289160503_10159870221664449_8827076011618739209_n-1-1024x796.jpg"
+              alt="The CTR crew with their vans in Boise, Idaho"
+            />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- wave out of the navy about band -->
+    <!-- wave out of the navy band -->
     <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background: #003868">
       <path
         d="M0,26 C220,50 460,8 720,24 C980,40 1220,10 1440,32 L1440,56 L0,56 Z"
@@ -1195,82 +1039,110 @@
       />
     </svg>
 
-    <!-- ============================ REVIEWS (STAGGERED) ============================ -->
-    <section class="section" style="padding-top: 56px">
+    <!-- ============================ INSURANCE ============================ -->
+    <section class="section" style="padding-top: 56px; padding-bottom: 40px">
       <div class="wrap">
-        <div class="sec-head center">
-          <div class="kicker">From our customers</div>
-          <h2>The reviews say it best.</h2>
-        </div>
-        <div class="review-grid">
-          <div class="review-card">
-            <div class="quote-mark">"</div>
-            <div class="stars">★★★★★</div>
-            <blockquote>
-              "Placeholder for a real Google review — swap in the client's
-              highest-rated recent feedback here."
-            </blockquote>
-            <div class="who">
-              <b>Customer name</b><span>Google review</span>
-            </div>
+        <div class="ins-card">
+          <div>
+            <div class="icon-chip"><svg class="icon"><use href="#i-shield" /></svg></div>
+            <h2>Do you work with my insurance company?</h2>
           </div>
-          <div class="review-card">
-            <div class="quote-mark">"</div>
-            <div class="stars">★★★★★</div>
-            <blockquote>
-              "Second review placeholder — two is plenty on the homepage; the
-              rest live on Google."
-            </blockquote>
-            <div class="who">
-              <b>Customer name</b><span>Google review</span>
-            </div>
-          </div>
-        </div>
-        <div class="reviews-more">
-          <a href="#">Read all our reviews on Google →</a>
+          <p>
+            Yes. We work with Farmers, State Farm, Nationwide, Allstate,
+            Progressive, Geico, USAA, Safeco, Travelers, and many others, and we
+            are an approved vendor for Sedgwick's direct repair network. We
+            document the damage, send the inventory and photos your adjuster
+            needs, and keep communication moving.
+            <a href="#">Read more about how the insurance claim process works</a>
+            before you call.
+          </p>
         </div>
       </div>
     </section>
 
-    <!-- ============================ SERVICE AREA PANEL ============================ -->
-    <section class="section" style="padding-top: 0">
+    <!-- ============================ SERVICE AREA ============================ -->
+    <section class="section" style="padding-top: 40px">
       <div class="wrap">
         <div class="area-panel">
           <div class="copy">
-            <div class="kicker" style="color: #9fc0dd">Where we work</div>
-            <h2>Serving the Treasure Valley.</h2>
-            <ul class="towns">
-              <li>Boise</li>
-              <li>Meridian</li>
-              <li>Nampa</li>
-              <li>Caldwell</li>
-              <li>Eagle</li>
-              <li>Kuna</li>
-              <li>Star</li>
-              <li>Middleton</li>
-              <li>Garden City</li>
-              <li>Ontario</li>
-            </ul>
+            <h2>Which areas do we serve?</h2>
+            <p>
+              We serve the Treasure Valley and nearby communities from our
+              Boise, Caldwell, and Twin Falls offices, including Boise,
+              Meridian, Nampa, Eagle, Caldwell, Garden City, Kuna, Middleton,
+              Star, and Ontario, Oregon.
+            </p>
           </div>
           <div class="map ph" data-label="Map — Treasure Valley service area"></div>
         </div>
       </div>
     </section>
 
-    <!-- ============================ CTA (LEFT-ALIGNED BAND) ============================ -->
+    <!-- wave into the tinted FAQ section -->
+    <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background: var(--paper)">
+      <path
+        d="M0,28 C200,52 420,6 700,20 C960,33 1200,52 1440,24 L1440,56 L0,56 Z"
+        fill="#eef3f8"
+      />
+    </svg>
+
+    <!-- ============================ FAQ ============================ -->
+    <section class="section tint" style="padding-top: 56px">
+      <div class="wrap">
+        <div class="sec-head center">
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq">
+          <details open>
+            <summary>How fast can a restoration company get to my property?</summary>
+            <p>
+              Our crews arrive in 60 minutes or less in the Boise area, any
+              hour of any day.
+            </p>
+          </details>
+          <details>
+            <summary>How much does restoration cost?</summary>
+            <p>
+              Cost depends on the type of damage, the size of the affected
+              area, and the materials involved. We give free estimates and
+              explain every step before work starts.
+            </p>
+          </details>
+          <details>
+            <summary>Do you restore both homes and businesses?</summary>
+            <p>
+              Yes. We handle residential and commercial properties of every
+              size.
+            </p>
+          </details>
+          <details>
+            <summary>What should I do while I wait for the crew?</summary>
+            <p>
+              Stay safe, shut off the water or power if you can do so safely,
+              and take photos of the damage. Our emergency restoration team can
+              talk you through the rest on the phone.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ CTA ============================ -->
     <section class="section cta" id="contact">
       <div class="wrap">
         <div class="row">
           <div>
-            <h2>Water where it shouldn't be?</h2>
+            <h2>Call Cleanup and Total Restoration Now</h2>
             <p>
-              Don't wait — damage gets worse by the hour. Call now and we'll
-              be on-site in 60 minutes or less.
+              Cleanup and Total Restoration is the restoration company Boise
+              families and businesses call at their worst moments. Call (208)
+              377-1877 or request a free estimate and a technician will be on
+              the way.
             </p>
           </div>
           <div class="cta-row">
             <a href="tel:2083771877" class="btn btn-red">Call (208) 377-1877</a>
-            <a href="#" class="btn btn-ghost">Request a free estimate</a>
+            <a href="#" class="btn btn-ghost">Request a Free Estimate</a>
           </div>
         </div>
       </div>
