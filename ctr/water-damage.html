@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>
+    Water Damage Restoration | CTR — Cleanup &amp; Total Restoration — Boise, Idaho
+  </title>
+  <meta name="description"
+    content="24/7 water damage restoration in Boise, ID: extraction, structural drying, sanitizing, and repairs. On site in 60 minutes or less, insurance handled. Call (208) 377-1877." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+   CTR · CLEANUP & TOTAL RESTORATION — WATER DAMAGE PAGE (v2 "WATERLINE")
+   Water damage page copy in the v2 style: short hero with quick-answer
+   box, services grid, damage-type chips, 6-step process, navy "why time
+   matters" band, FAQ toggles, closing CTA.
+   Each section maps to one Divi section/row for the build.
+   Photos hot-linked from ctr-nw.com.
+   ===================================================================== */
+
+    :root {
+      --navy: #003868;
+      --navy-deep: #022745;
+      --blue: #054b86;
+      --red: #c82828;
+      --red-deep: #a51f1f;
+
+      --ice: #eef3f8;
+      --slate: #52606e;
+      --paper: #fbfcfe;
+      --white: #ffffff;
+      --line: #e1e7ee;
+
+      --radius: 14px;
+      --radius-lg: 20px;
+      --shadow: 0 18px 40px -26px rgba(0, 56, 104, 0.4);
+
+      --dots: radial-gradient(rgba(0, 56, 104, 0.09) 1px, transparent 1px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Open Sans", sans-serif;
+      background: var(--paper);
+      color: var(--navy);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    p {
+      color: var(--slate);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: "Montserrat", sans-serif;
+      line-height: 1.18;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ---------- icons ---------- */
+    .icon {
+      width: 26px;
+      height: 26px;
+      stroke: var(--navy);
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-chip {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--ice);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: none;
+    }
+
+    .icon-chip.red {
+      background: #faecec;
+    }
+
+    .icon-chip.red .icon {
+      stroke: var(--red);
+    }
+
+    /* ---------- wave divider ---------- */
+    .wave {
+      display: block;
+      width: 100%;
+      height: 56px;
+      margin-bottom: -1px;
+    }
+
+    /* ---------- image placeholder ---------- */
+    .ph {
+      position: relative;
+      background: #e3e9f0;
+      overflow: hidden;
+    }
+
+    .ph::after {
+      content: attr(data-label);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9aa7b5;
+    }
+
+    .ph img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .ph img[src] {
+      display: block;
+      z-index: 1;
+    }
+
+    /* ---------- buttons ---------- */
+    .btn {
+      display: inline-block;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 15.5px;
+      padding: 14px 30px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition:
+        background 0.2s,
+        color 0.2s,
+        border-color 0.2s,
+        transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    .btn-red:hover {
+      background: var(--red-deep);
+    }
+
+    .btn-ghost {
+      border-color: rgba(255, 255, 255, 0.6);
+      color: var(--white);
+      background: none;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: var(--white);
+    }
+
+    /* ---------- header ---------- */
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .site-head .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding-top: 14px;
+      padding-bottom: 14px;
+    }
+
+    .site-head .brand img {
+      width: 210px;
+      height: auto;
+    }
+
+    .site-head nav {
+      display: flex;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .site-head nav a {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--navy);
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition:
+        color 0.2s,
+        border-color 0.2s;
+    }
+
+    .site-head nav a:hover {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+
+    .site-head .btn {
+      padding: 11px 24px;
+      font-size: 14.5px;
+    }
+
+    /* ---------- hero ---------- */
+    .hero {
+      position: relative;
+      min-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    .hero .bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hero .scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(180deg,
+          rgba(2, 39, 69, 0.88) 0%,
+          rgba(0, 56, 104, 0.72) 55%,
+          rgba(2, 39, 69, 0.82) 100%);
+    }
+
+    .hero .wrap {
+      position: relative;
+      z-index: 3;
+      padding-top: 84px;
+      padding-bottom: 130px;
+      max-width: 880px;
+    }
+
+    .hero h1 {
+      font-weight: 800;
+      font-size: clamp(34px, 5vw, 56px);
+      margin: 0 auto;
+      max-width: 20ch;
+    }
+
+    .hero .sub {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      font-size: clamp(17px, 2vw, 21px);
+      color: #9fc0dd;
+      margin-top: 16px;
+    }
+
+    .hero .answer {
+      margin: 26px auto 32px;
+      max-width: 66ch;
+      padding: 20px 26px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #d4e1ec;
+      font-size: 15.5px;
+    }
+
+    .hero .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero .wave {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 4;
+      height: 72px;
+    }
+
+    /* ---------- sections ---------- */
+    .section {
+      padding: 88px 0;
+    }
+
+    .section.tint {
+      background-color: var(--ice);
+      background-image: var(--dots);
+      background-size: 24px 24px;
+    }
+
+    .sec-head {
+      max-width: 680px;
+      margin-bottom: 44px;
+    }
+
+    .sec-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .sec-head h2 {
+      font-weight: 800;
+      font-size: clamp(28px, 3.6vw, 40px);
+    }
+
+    .sec-head p {
+      margin-top: 16px;
+    }
+
+    .sec-head .lead {
+      font-size: 17.5px;
+    }
+
+    /* ---------- services grid ---------- */
+    .svc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 40px;
+      border-top: 1px solid var(--line);
+    }
+
+    .svc-item {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      padding: 24px 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .svc-item p {
+      font-size: 15px;
+    }
+
+    .svc-item strong {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* ---------- steps timeline ---------- */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 24px;
+      position: relative;
+      text-align: center;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 24px;
+      left: 10%;
+      right: 10%;
+      height: 2px;
+      background: #c9d8e6;
+    }
+
+    .t-step {
+      position: relative;
+    }
+
+    .t-step .n {
+      position: relative;
+      z-index: 1;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      border: 4px solid var(--ice);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+    }
+
+    .t-step h3 {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .t-step p {
+      font-size: 14px;
+      margin: 8px auto 0;
+      max-width: 26ch;
+    }
+
+    /* ---------- why choose (navy band) ---------- */
+    .about {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .about .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .about .photo {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3.1;
+      box-shadow: 0 28px 56px -28px rgba(0, 0, 0, 0.55);
+    }
+
+    .about h2 {
+      font-weight: 800;
+      font-size: clamp(28px, 3.6vw, 40px);
+    }
+
+    .about .checks {
+      list-style: none;
+      margin-top: 28px;
+      display: grid;
+      gap: 14px;
+      font-size: 15.5px;
+      font-weight: 600;
+    }
+
+    .about .checks li {
+      display: flex;
+      gap: 10px;
+    }
+
+    .about .checks li::before {
+      content: "✓";
+      color: #8fd0a4;
+      font-weight: 700;
+    }
+
+    /* ---------- insurance card ---------- */
+    .ins-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 44px 46px;
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .ins-card h2 {
+      font-weight: 800;
+      font-size: clamp(26px, 3.2vw, 34px);
+      margin-top: 18px;
+    }
+
+    .ins-card a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ---------- service area panel ---------- */
+    .area-panel {
+      background: var(--navy);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background-image: radial-gradient(circle at 10% 110%,
+          rgba(5, 75, 134, 0.6),
+          transparent 55%),
+        radial-gradient(circle at 95% -10%, rgba(5, 75, 134, 0.45), transparent 50%);
+    }
+
+    .area-panel .copy {
+      padding: 48px 46px;
+      align-self: center;
+    }
+
+    .area-panel h2 {
+      font-weight: 800;
+      font-size: clamp(26px, 3.2vw, 36px);
+    }
+
+    .area-panel p {
+      color: #c3d4e4;
+      margin-top: 18px;
+    }
+
+    .area-panel .map {
+      min-height: 360px;
+    }
+
+    /* ---------- faq (native toggles → Divi Toggle/Accordion) ---------- */
+    .faq {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .faq details {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 4px 26px;
+    }
+
+    .faq summary {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 18px 30px 18px 0;
+      cursor: pointer;
+      list-style: none;
+      position: relative;
+    }
+
+    .faq summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq summary::after {
+      content: "+";
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 24px;
+      color: var(--blue);
+    }
+
+    .faq details[open] summary::after {
+      content: "–";
+    }
+
+    .faq details p {
+      padding-bottom: 20px;
+      font-size: 15px;
+    }
+
+    /* ---------- cta ---------- */
+    .cta {
+      background: var(--navy-deep);
+      color: var(--white);
+      background-image: radial-gradient(circle at 15% 120%,
+          rgba(5, 75, 134, 0.55),
+          transparent 55%),
+        radial-gradient(circle at 85% -20%, rgba(5, 75, 134, 0.4), transparent 50%);
+    }
+
+    .cta .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .cta h2 {
+      font-weight: 800;
+      font-size: clamp(28px, 4vw, 42px);
+      max-width: 18ch;
+    }
+
+    .cta p {
+      color: #c3d4e4;
+      max-width: 52ch;
+      margin-top: 12px;
+    }
+
+    .cta .cta-row {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* ---------- footer ---------- */
+    .site-foot {
+      background: var(--navy-deep);
+      color: #c3d4e4;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 60px 0 0;
+    }
+
+    .site-foot .cols {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 42px;
+    }
+
+    .site-foot .brand img {
+      width: 230px;
+      background: var(--white);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .site-foot .brand p {
+      color: #9fb4c8;
+      font-size: 13.5px;
+      margin-top: 16px;
+      max-width: 34ch;
+    }
+
+    .site-foot h4 {
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9fc0dd;
+      margin-bottom: 14px;
+    }
+
+    .site-foot ul {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 14px;
+    }
+
+    .site-foot ul a:hover {
+      color: var(--white);
+    }
+
+    .site-foot .phone {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--white);
+    }
+
+    .site-foot .bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px 0;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: #8ba1b6;
+    }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 960px) {
+      .site-head nav {
+        display: none;
+      }
+
+      .svc-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .timeline::before {
+        display: none;
+      }
+
+      .about .grid,
+      .ins-card,
+      .area-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .about .grid {
+        gap: 40px;
+      }
+
+      .ins-card {
+        gap: 20px;
+        padding: 34px 28px;
+      }
+
+      .area-panel .copy {
+        padding: 38px 28px;
+      }
+
+      .area-panel .map {
+        min-height: 260px;
+      }
+
+      .site-foot .cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- shared additions (from services page) ---------- */
+    .hero.short {
+      min-height: 56vh;
+    }
+
+    .svc-item:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .faq details a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .svc-item a,
+    .t-step a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ---------- water damage page additions ---------- */
+    .chips {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .chips li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: "Montserrat", sans-serif;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--navy);
+    }
+
+    .chips li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    .chips-note {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .timeline.six {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px 32px;
+    }
+
+    .timeline.six::before {
+      display: none;
+    }
+
+    .about.risk .checks li::before {
+      content: "!";
+      flex: none;
+      width: 22px;
+      height: 22px;
+      margin-top: 3px;
+      border-radius: 50%;
+      background: var(--red);
+      color: var(--white);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 960px) {
+      .timeline.six {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ============================ SVG ICON DEFS ============================ -->
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-droplet" viewBox="0 0 24 24">
+        <path d="M12 2.7c3.6 4.3 6 7.8 6 11a6 6 0 0 1-12 0c0-3.2 2.4-6.7 6-11z" />
+      </symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24">
+        <path
+          d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z" />
+      </symbol>
+      <symbol id="i-spores" viewBox="0 0 24 24">
+        <circle cx="8.5" cy="14.5" r="4.5" />
+        <circle cx="15.5" cy="8" r="3" />
+        <circle cx="17" cy="16" r="2.5" />
+      </symbol>
+      <symbol id="i-storm" viewBox="0 0 24 24">
+        <path d="M6 16.3A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 .5 9" />
+        <path d="m13 12-3 5h4l-3 5" />
+      </symbol>
+      <symbol id="i-waves" viewBox="0 0 24 24">
+        <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+        <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+        <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
+      </symbol>
+      <symbol id="i-box" viewBox="0 0 24 24">
+        <path
+          d="M11 21.7a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7z" />
+        <path d="M12 22V12M3.3 7 12 12l8.7-5" />
+      </symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24">
+        <path
+          d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+      </symbol>
+      <symbol id="i-building" viewBox="0 0 24 24">
+        <rect x="4" y="3" width="12" height="18" rx="1" />
+        <path d="M16 9h3a1 1 0 0 1 1 1v11h-4M8 7h2m-2 4h2m-2 4h2m2-8h2m-2 4h2m-2 4h2M10 21v-3h2v3" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path
+          d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z" />
+        <path d="m9 12 2 2 4-4" />
+      </symbol>
+      <symbol id="i-board" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2" />
+        <path d="M3 9h18M3 15h18" />
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24">
+        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 8v8M8 12h8" />
+      </symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24">
+        <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z" />
+        <path d="M19 3v4M17 5h4" />
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+        <path d="M16 6V3h3v5.5M9 21v-6h6v6" />
+      </symbol>
+      <symbol id="i-fan" viewBox="0 0 24 24">
+        <path
+          d="M10.83 16.38a6.08 6.08 0 0 1-8.62-7l5.41 1.45a6.08 6.08 0 0 1 7-8.62l-1.45 5.41a6.08 6.08 0 0 1 8.62 7l-5.41-1.45a6.08 6.08 0 0 1-7 8.62l1.45-5.41Z" />
+        <path d="M12 12v.01" />
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 6v6l4 2" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ============================ HEADER ============================ -->
+  <header class="site-head">
+    <div class="wrap">
+      <a href="home-v2.html" class="brand">
+        <img src="https://ctr-nw.com/wp-content/uploads/2020/05/main-big.png"
+          alt="CTR — Cleanup &amp; Total Restoration" />
+      </a>
+      <nav>
+        <a href="water-damage.html">Water</a>
+        <a href="#services">Fire</a>
+        <a href="#services">Mold</a>
+        <a href="#services">Commercial</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a href="tel:2083771877" class="btn btn-red">Call (208) 377-1877</a>
+    </div>
+  </header>
+
+  <!-- ============================ HERO ============================ -->
+  <section class="hero short">
+    <div class="bg ph" data-label="Photo — water damage job in Boise">
+      <img src="https://ctr-nw.com/wp-content/uploads/2022/01/slide1-new.jpg" alt="The Boise, Idaho skyline" />
+    </div>
+    <div class="scrim"></div>
+    <div class="wrap">
+      <h1>24/7 Water Damage Restoration in Boise, ID</h1>
+      <p class="answer">
+        Water damage restoration in Boise means finding the source, removing
+        standing water, drying the structure, sanitizing, and repairing damaged
+        materials, ideally within the first 24 to 48 hours. Cleanup and Total
+        Restoration has served Boise for over 30 years, arrives in 60 minutes or
+        less, and handles the insurance coordination.
+      </p>
+      <div class="cta-row">
+        <a href="tel:2083771877" class="btn btn-red">Call (208) 377-1877</a>
+        <a href="#contact" class="btn btn-ghost">Request a Free Estimate</a>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,40 C180,66 360,10 560,24 C760,38 900,70 1100,56 C1240,46 1360,22 1440,34 L1440,72 L0,72 Z"
+        fill="#fbfcfe" />
+    </svg>
+  </section>
+
+  <!-- ============================ SERVICES ============================ -->
+  <section class="section" id="services" style="padding-top: 64px">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2>What water damage restoration services do we offer?</h2>
+      </div>
+
+      <div class="svc-grid">
+        <div class="svc-item">
+          <div class="icon-chip"><svg class="icon">
+              <use href="#i-waves" />
+            </svg></div>
+          <p>
+            <strong>Water extraction and removal.</strong> Commercial grade pumps
+            and vacuums remove standing water quickly. See
+            <a href="#">water removal</a>.
+          </p>
+        </div>
+        <div class="svc-item">
+          <div class="icon-chip"><svg class="icon">
+              <use href="#i-storm" />
+            </svg></div>
+          <p>
+            <strong>Flood damage cleanup and repair.</strong> We stabilize your
+            property after storm related water and start repairs right away. See
+            <a href="#">flood damage restoration</a>.
+          </p>
+        </div>
+        <div class="svc-item">
+          <div class="icon-chip"><svg class="icon">
+              <use href="#i-fan" />
+            </svg></div>
+          <p>
+            <strong>Structural drying.</strong> Industrial air movers,
+            dehumidifiers, and moisture monitoring dry walls, subfloors, and
+            framing. See <a href="#">dehumidification services</a>.
+          </p>
+        </div>
+        <div class="svc-item">
+          <div class="icon-chip red"><svg class="icon">
+              <use href="#i-plus" />
+            </svg></div>
+          <p>
+            <strong>Sewage and contaminated water cleanup.</strong> See
+            <a href="#">sewage cleanup</a>.
+          </p>
+        </div>
+        <div class="svc-item">
+          <div class="icon-chip"><svg class="icon">
+              <use href="#i-wrench" />
+            </svg></div>
+          <p>
+            <strong>Appliance and plumbing leak cleanup</strong> for washing
+            machines, dishwashers, refrigerators, and plumbing lines.
+          </p>
+        </div>
+        <div class="svc-item">
+          <div class="icon-chip red"><svg class="icon">
+              <use href="#i-clock" />
+            </svg></div>
+          <p>
+            <strong>Emergency water damage restoration, 24/7.</strong> See
+            <a href="#">emergency restoration services</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- wave into the tinted section -->
+  <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"
+    style="background: var(--paper)">
+    <path d="M0,28 C200,52 420,6 700,20 C960,33 1200,52 1440,24 L1440,56 L0,56 Z" fill="#eef3f8" />
+  </svg>
+
+  <!-- ============================ TYPES OF WATER DAMAGE ============================ -->
+  <section class="section tint" style="padding-top: 56px; padding-bottom: 40px">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2>What types of water damage do we handle?</h2>
+      </div>
+      <ul class="chips">
+        <li>Burst or leaking pipes</li>
+        <li>Storm and flood damage</li>
+        <li>Sewage backups</li>
+        <li>Appliance leaks</li>
+        <li>Roof and ceiling leaks</li>
+        <li>Overflowing toilets or tubs</li>
+        <li>Water heater failures</li>
+        <li>Basement flooding</li>
+      </ul>
+      <p class="chips-note">In homes and businesses.</p>
+    </div>
+  </section>
+
+  <!-- ============================ PROCESS ============================ -->
+  <section class="section tint" style="padding-top: 40px">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2>What is our water damage restoration process?</h2>
+      </div>
+      <div class="timeline six">
+        <div class="t-step">
+          <div class="n">1</div>
+          <h3>Damage assessment</h3>
+          <p>
+            We inspect all affected areas to find the extent and source of the
+            damage. See <a href="#">water damage inspections</a>.
+          </p>
+        </div>
+        <div class="t-step">
+          <div class="n">2</div>
+          <h3>Water removal</h3>
+          <p>Professional pumps and vacuums remove standing water right away.</p>
+        </div>
+        <div class="t-step">
+          <div class="n">3</div>
+          <h3>Drying and dehumidifying</h3>
+          <p>
+            Air movers and dehumidifiers go in strategically, and moisture
+            sensors track progress.
+          </p>
+        </div>
+        <div class="t-step">
+          <div class="n">4</div>
+          <h3>Cleaning and sanitization</h3>
+          <p>
+            We clean affected surfaces to help prevent bacteria, mold, and
+            odors.
+          </p>
+        </div>
+        <div class="t-step">
+          <div class="n">5</div>
+          <h3>Structural restoration</h3>
+          <p>
+            We repair or replace drywall, flooring, and trim through
+            <a href="#">reconstruction</a>.
+          </p>
+        </div>
+        <div class="t-step">
+          <div class="n">6</div>
+          <h3>Insurance coordination</h3>
+          <p>
+            We work directly with your insurance provider on the claims
+            process.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- wave into the navy band -->
+  <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background: var(--ice)">
+    <path d="M0,30 C240,6 480,50 720,32 C960,14 1200,44 1440,22 L1440,56 L0,56 Z" fill="#003868" />
+  </svg>
+
+  <!-- ============================ WHY TIME MATTERS ============================ -->
+  <section class="section about risk" id="about" style="padding-top: 56px">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <h2>Why does time matter after water damage?</h2>
+          <ul class="checks">
+            <li>
+              Water weakens drywall, flooring, and framing, which can make
+              restoration more complex.
+            </li>
+            <li>
+              Contaminated water creates health risks, so prompt cleanup
+              matters.
+            </li>
+            <li>Delays usually mean larger repairs and longer timelines.</li>
+            <li>
+              Many insurance policies expect you to act quickly to limit damage.
+            </li>
+          </ul>
+        </div>
+        <div class="photo ph" data-label="Photo — drying equipment on a water job"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- wave out of the navy band -->
+  <svg class="wave" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" style="background: #003868">
+    <path d="M0,26 C220,50 460,8 720,24 C980,40 1220,10 1440,32 L1440,56 L0,56 Z" fill="#fbfcfe" />
+  </svg>
+
+  <!-- ============================ FAQ ============================ -->
+  <section class="section" style="padding-top: 56px">
+    <div class="wrap">
+      <div class="sec-head center">
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>How quickly should I respond to water damage?</summary>
+          <p>Right away. Mold can start in as little as 24 to 48 hours.</p>
+        </details>
+        <details>
+          <summary>What are the most common signs of water damage?</summary>
+          <p>
+            Stains, peeling paint, warped floors, musty odors, and an unexplained
+            rise in utility bills.
+          </p>
+        </details>
+        <details>
+          <summary>How long does it take to dry out water damage?</summary>
+          <p>
+            Drying usually takes 3 to 7 days, depending on how much water there
+            is and which areas are affected.
+          </p>
+        </details>
+        <details>
+          <summary>Do you work with my insurance provider?</summary>
+          <p>
+            Yes. We work directly with your provider. See our
+            <a href="#">insurance claims guide</a>.
+          </p>
+        </details>
+        <details>
+          <summary>What should I do immediately after discovering water damage?</summary>
+          <p>
+            Stop the source if you can, switch off power to the area if it is
+            safe, move belongings, take photos, and call us.
+          </p>
+        </details>
+        <details>
+          <summary>Do you handle both residential and commercial water damage?</summary>
+          <p>
+            Yes. See <a href="#">commercial water damage restoration</a>.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ CTA ============================ -->
+  <section class="section cta" id="contact">
+    <div class="wrap">
+      <div class="row">
+        <div>
+          <h2>Call for Water Damage Restoration in Boise</h2>
+          <p>
+            Call Cleanup and Total Restoration at (208) 377-1877. We serve
+            Boise, Caldwell, Eagle, Garden City, Meridian, Nampa, and the
+            Treasure Valley.
+          </p>
+        </div>
+        <div class="cta-row">
+          <a href="tel:2083771877" class="btn btn-red">Call (208) 377-1877</a>
+          <a href="#" class="btn btn-ghost">Request a Free Estimate</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="site-foot">
+    <div class="wrap">
+      <div class="cols">
+        <div class="brand">
+          <img src="https://ctr-nw.com/wp-content/uploads/2020/05/main-big.png"
+            alt="CTR — Cleanup &amp; Total Restoration" />
+          <p>
+            Family-owned restoration for the Treasure Valley since 1995.
+          </p>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="water-damage.html">Water damage</a></li>
+            <li><a href="#services">Fire &amp; smoke</a></li>
+            <li><a href="#services">Mold remediation</a></li>
+            <li><a href="#services">Commercial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>24/7 Emergency</h4>
+          <ul>
+            <li><span class="phone">(208) 377-1877</span></li>
+            <li>Boise &amp; the Treasure Valley</li>
+            <li>info@ctr-nw.com</li>
+          </ul>
+        </div>
+      </div>
+      <div class="bottom">
+        <span>© 2026 Cleanup &amp; Total Restoration. All rights reserved.</span>
+        <span><a href="#">Privacy</a> · <a href="#">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
