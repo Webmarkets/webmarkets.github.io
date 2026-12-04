@@ -30,6 +30,13 @@
      C · Term cards   H2 + "Term. text" items      .terms (.red for risks)
      D · Steps        H2 + numbered steps          .steps (title optional)
 
+   Image split (.split): wrap an A or B block's copy in .copy and put a
+   .photo beside it. Photo side follows markup order. Good for the first
+   prose section and any list section that needs breaking up visually.
+
+   Card with photo (.ins-card.media): an A card with the photo filling
+   one side, and the icon, H2 and paragraph stacked in .copy.
+
    Section map for the other pages:
      Flood (this page)  A · B + note · D(6) · C red(5) · A · FAQ 2
      Water removal      A · B(4) · D(4, untitled) · A · FAQ 3
@@ -948,12 +955,90 @@
       margin-top: 9px;
     }
 
+    /* image split: wraps an A or B block with a photo beside it.
+       Photo side follows markup order (put .photo first for photo-left). */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .split .photo {
+      border-radius: var(--radius-lg);
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow);
+    }
+
+    .split h2 {
+      font-weight: 800;
+      font-size: clamp(28px, 3.6vw, 40px);
+    }
+
+    .split .copy > p {
+      margin-top: 16px;
+    }
+
+    .split .copy > p a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .split .checklist {
+      grid-template-columns: 1fr;
+      max-width: none;
+      margin: 24px 0 0 !important;
+    }
+
+    .split .block-note {
+      text-align: left;
+      margin: 20px 0 0;
+    }
+
+    /* A · prose card with photo: photo bleeds to the card edge */
+    .ins-card.media {
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: stretch;
+      gap: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .ins-card.media .photo {
+      min-height: 320px;
+    }
+
+    .ins-card.media .copy {
+      padding: 44px 46px;
+      align-self: center;
+    }
+
+    .ins-card.media .copy p {
+      margin-top: 16px;
+    }
+
     @media (max-width: 960px) {
 
       .checklist,
       .terms,
-      .steps {
+      .steps,
+      .split,
+      .ins-card.media {
         grid-template-columns: 1fr;
+      }
+
+      .split {
+        gap: 32px;
+      }
+
+      .ins-card.media .photo {
+        min-height: 220px;
+      }
+
+      .ins-card.media .copy {
+        padding: 34px 28px;
       }
     }
   </style>
@@ -1009,27 +1094,21 @@
     </svg>
   </section>
 
-  <!-- ============================ A · PROSE CARD ============================ -->
+  <!-- ============================ A · PROSE + IMAGE SPLIT ============================ -->
   <section class="section" style="padding-top: 64px">
     <div class="wrap">
-      <div class="ins-card">
-        <div>
-          <div class="icon-chip">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-              <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-              <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" />
-            </svg>
-          </div>
+      <div class="split">
+        <div class="copy">
           <h2>What does whole house flood cleanup involve?</h2>
+          <p>
+            Floods produce a large amount of water that needs widespread removal.
+            We remove all standing water and place your furniture, belongings, and
+            internal structures in a moisture free zone. Our team covers roof to
+            foundation damage from plumbing leaks, appliance leaks, slab leaks,
+            storm damage, and rising floodwater.
+          </p>
         </div>
-        <p>
-          Floods produce a large amount of water that needs widespread removal.
-          We remove all standing water and place your furniture, belongings, and
-          internal structures in a moisture free zone. Our team covers roof to
-          foundation damage from plumbing leaks, appliance leaks, slab leaks,
-          storm damage, and rising floodwater.
-        </p>
+        <div class="photo ph" data-label="Photo — crew extracting water from a flooded home"></div>
       </div>
     </div>
   </section>
@@ -1043,20 +1122,23 @@
   <!-- ============================ B · CHECKLIST ============================ -->
   <section class="section tint" style="padding-top: 56px">
     <div class="wrap">
-      <div class="sec-head center">
-        <h2>What causes flooding in Idaho homes?</h2>
+      <div class="split">
+        <div class="photo ph" data-label="Photo — burst pipe or flooded basement"></div>
+        <div class="copy">
+          <h2>What causes flooding in Idaho homes?</h2>
+          <ul class="checklist">
+            <li>Burst water or drain pipes, often from frozen water or pressure buildup</li>
+            <li>Poor drainage, when gutters and downspouts fail to carry water away from the foundation</li>
+            <li>Appliance malfunctions, such as dishwashers and washing machines</li>
+            <li>Sewer backups, which carry contaminants. See <a href="#">sewage cleanup</a>.</li>
+            <li>Weather, including torrential rain</li>
+          </ul>
+          <p class="block-note">
+            Our post on
+            <a href="#">what causes basement flooding in Boise homes</a> covers more.
+          </p>
+        </div>
       </div>
-      <ul class="checklist">
-        <li>Burst water or drain pipes, often from frozen water or pressure buildup</li>
-        <li>Poor drainage, when gutters and downspouts fail to carry water away from the foundation</li>
-        <li>Appliance malfunctions, such as dishwashers and washing machines</li>
-        <li>Sewer backups, which carry contaminants. See <a href="#">sewage cleanup</a>.</li>
-        <li>Weather, including torrential rain</li>
-      </ul>
-      <p class="block-note">
-        Our post on
-        <a href="#">what causes basement flooding in Boise homes</a> covers more.
-      </p>
     </div>
   </section>
 
@@ -1163,8 +1245,9 @@
   <!-- ============================ A · PROSE CARD (insurance) ============================ -->
   <section class="section" style="padding-top: 56px">
     <div class="wrap">
-      <div class="ins-card">
-        <div>
+      <div class="ins-card media">
+        <div class="photo ph" data-label="Photo — technician documenting damage for an adjuster"></div>
+        <div class="copy">
           <div class="icon-chip">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -1173,13 +1256,13 @@
             </svg>
           </div>
           <h2>Does insurance cover flood damage?</h2>
+          <p>
+            Most policies do not cover flooding that comes from outside the
+            property, so review your policy. We work with Allstate, Farmers,
+            Liberty Mutual, Progressive, State Farm, and other major insurers. See
+            our <a href="#">insurance claims guide</a>.
+          </p>
         </div>
-        <p>
-          Most policies do not cover flooding that comes from outside the
-          property, so review your policy. We work with Allstate, Farmers,
-          Liberty Mutual, Progressive, State Farm, and other major insurers. See
-          our <a href="#">insurance claims guide</a>.
-        </p>
       </div>
     </div>
   </section>
